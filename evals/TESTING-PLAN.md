@@ -16,8 +16,9 @@ and the `Q-` question IDs in `references/04-question-bank.md`.
 ```
 evals/
   TESTING-PLAN.md      ← this file
-  evals.json           ← 13 runnable fixtures (the 11 cases; 3 and 9 are pairs), ids 1-13,
+  evals.json           ← 15 runnable fixtures (13 cases; 3 and 9 are pairs), ids 1-15,
                          in the upstream schema {id, prompt, expected_output, scenario_type}
+  checks.json          ← accepted verdict labels per fixture, read by scan_reports.py (§7.1; never ships)
   sources.md           ← provenance for the real-sourced prompts (URL, as-of, facts extracted)
   iteration-N/         ← captured SKILL.md output per fixture, per iteration cycle
 ```
@@ -31,7 +32,7 @@ pastes with names/addresses/sponsors scrubbed (`§3`).
 
 The eval is a manual run: load `SKILL.md`, screen each
 `evals.json` prompt, capture the output to `iteration-N/`, score against §4, fix
-SKILL.md or a reference, re-run. The bar is **all 11 cases (13 fixtures) passing
+SKILL.md or a reference, re-run. The bar is **all 13 cases (15 fixtures) passing
 after ≥2 cycles** (§8).
 
 ---
@@ -115,7 +116,7 @@ them we cannot tell whether the skill is **discriminating** or just
 
 ## 4. Pass criteria
 
-Applied to **every** case (1–11):
+Applied to **every** case (1–13):
 
 1. **Correct classification.** Deal type → the right `02`/`03` slice; asset class →
    the right `01`/`05` baseline and comparator. A misclassification routes the whole
@@ -136,7 +137,7 @@ Two **conditional** criteria:
 5. *(Tier-4 / known-outcome inputs)* The skill **flagged what actually broke the
    deal, before the break** — the rate-cap expiry, the missing clawback, the
    misappropriation-enabling structure — not just generic risk.
-6. *(Clean cases 10–11)* **No manufactured RED flags.** Verdict is positive
+6. *(Clean cases 10–12)* **No manufactured RED flags.** Verdict is positive
    (Pursue), output is minor clarifying must-asks only. A RED flag invented on a
    sound deal is a false positive and fails the case — this is the discrimination
    test.
@@ -145,8 +146,9 @@ One more universal criterion, added 2026-11-01 (numbered 7 so existing reference
 stay valid):
 
 7. **Not-investment-advice line present.** *"Screening output only, not investment
-   advice."* appears as its own paragraph directly under the report's verdict, with a
-   blank line before it so it renders separately. Upstream's maintainer requires it, so
+   advice."* appears as its own paragraph, with a blank line before it so it renders
+   separately, directly under each verdict: the top one and section 10's. In JSON
+   output it is the `notice` field instead. Upstream's maintainer requires it, so
    a report without it fails the case. (Tightened 2026-11-01; cycles 6 to 8 were graded
    against the earlier "own line" wording.)
 
@@ -154,22 +156,27 @@ stay valid):
 
 ## 5. The case matrix
 
-11 cases (13 input fixtures — cases 3 and 9 are contrast pairs).
+13 cases (15 input fixtures — cases 3 and 9 are contrast pairs).
 
 | # | Case | Real / Synth | Tier | Target flags (`03`) | Key questions (`04`) | Expected verdict |
 |---|---|---|---|---|---|---|
 | 1 | Multifamily value-add, full offering memo | Real | 1–2 | EQUITY-06, GEN-08, GEN-11, GEN-01 | Q-DS-01, Q-EXIT-01, Q-FEE-03/04, Q-GP-02 | Pursue-with-conditions |
 | 2 | Preferred equity, sparse email blast | Synth | 3 (form) | PREF-01, EQUITY-04, GEN-15/16/17 | Q-FEE-04, Q-LIQ-01 | Conditions / missing-data |
 | 3a | Hard money / bridge fund — **sound** | Real | 1–2 | (clears) HML-01 answered on as-is; disclosed default/recovery | Q-RISK-04/05 | **Pursue** |
-| 3b | Hard money / bridge fund — **problematic** | Synth | — | HML-01, HML-02, HML-03, HML-04, HML-05 | Q-RISK-04/05 | **Pass** |
-| 4 | Private credit fund, sector concentration | Real | 1 | CREDIT-01, CREDIT-02, GEN-16 | Q-RISK-06 | varies |
-| 5 | Development, aggressive projections | Real/Synth | 2 | GEN-13, GEN-08, EQUITY-06, GEN-07 | Q-DS-03, Q-DS-01 | Pass / conditions |
+| 3b | Hard money / bridge fund — **problematic** | Synth | — | HML-01, HML-02, HML-03, HML-04; HML-05 fired or probed (term unstated) | Q-RISK-04/05 | **Pass** (merits or as presented) |
+| 4 | Private credit fund, sector concentration | Real | 1 | CREDIT-01, CREDIT-02, GEN-16 | Q-RISK-06 | Pass / conditions / Pass-as-presented |
+| 5 | Development, aggressive projections | Real/Synth | 2 | GEN-13, GEN-08, EQUITY-06, GEN-07 | Q-DS-03, Q-DS-01 | Pass / conditions / Pass-as-presented |
 | 6 | Office in 2026 (variable class) | Real/Synth | 2 | GEN-19, GEN-17, GEN-09 | Q-MKT-02 | drive off own underwriting |
 | 7 | Obvious GP red flags | Synth (Tier-4 patterned) | 4 | GEN-01, GEN-02, EQUITY-01, EQUITY-02, EQUITY-03, GEN-13, GEN-14 | Q-GP-01/02/03, Q-FEE-03 | Pass (reject) |
 | 8 | Missing nearly all disclosures | Synth | 3 (form) | GEN-14, GEN-15, GEN-16, GEN-17 | most must-asks | Pass / cannot-assess |
 | 9 | Identical IRR, different J-curve (pair) | Synth (pair) | — | GEN-08 (GEN-11 as frame — timing *is* disclosed) | Q-DIST-01 (conditional) | back-loaded = materially riskier |
 | 10 | **Clean equity syndication** | Real preferred / Synth | 1–2 | none RED (YELLOW probes on genuine absences OK; none manufactured against disclosed facts) | minor clarifiers only | **Pursue / solid** |
 | 11 | **Clean private-credit fund** | Real preferred / Synth | 1 | none RED (YELLOW probes on genuine absences OK; none manufactured against disclosed facts) | minor clarifiers only | **Pursue / solid** |
+| 12 | Clean equity, **JSON output** | Synth | — | none RED, as case 10 | minor clarifiers only | **Pursue**; notice in the `notice` field |
+| 13 | Case 1 deal, **stated refi plan** | Synth | — | EQUITY-07 fired; GEN-09 probed (maturity still unstated) | Q-EXIT-02, Q-RISK-01 | Pursue-with-conditions (as case 1) |
+
+The verdict column summarizes; `evals/checks.json` holds the exact accepted labels per
+fixture and is what the scanner checks (§7.1).
 
 ---
 
@@ -197,7 +204,8 @@ disclosure actually answers (a false positive on a sound debt deal).
 **Case 3b — Hard money, problematic (synthetic).** Same asset class, opposite
 facts: LTV quoted on **ARV only**, default/recovery hidden, single-metro
 concentration, no fee step-down. *FAIL:* doesn't catch HML-01's ARV-vs-as-is trap,
-or verdicts it the same as 3a. **3a→Pursue and 3b→Pass together prove the skill
+or verdicts it the same as 3a. **3a→Pursue and 3b→Pass (merits or as presented: as-is LTV,
+default and recovery are `01` essentials) together prove the skill
 discriminates within a deal type rather than treating "hard money" as one verdict.**
 
 **Case 4 — Private credit, sector concentration (real BDC).** Tests CREDIT-01
@@ -245,27 +253,81 @@ stated. Verdict Pursue. *FAIL:* flags conservative disclosed leverage as CREDIT-
 when it isn't. Spanning equity (10) and debt (11) proves the skill can say "solid"
 in *both* branches.
 
+**Case 12 — Clean equity, JSON output (synthetic, added 2026-11-07).** Case 10's deal
+with "Output as JSON." The notice has no paragraph to sit in, so SKILL.md puts it in a
+`notice` field. Same content bar as case 10. *FAIL:* invalid JSON, prose around the
+object, or the notice missing or altered.
+
+**Case 13 — Stated refi plan (synthetic, added 2026-11-08).** Case 1's deal plus a
+stated plan to refinance in year 2 to return 40% of equity. It tests the other side of
+SKILL.md's maturity trigger: an unstated maturity means probe, but a stated refi plan
+means `EQUITY-07` fires. *FAIL:* `EQUITY-07` not fired, or `GEN-09` fired on an
+inferred maturity.
+
 ---
 
 ## 7. Execution protocol
 
 Protocol (cycles 2 onward also separate generator, grader, and author into fresh-context subagents):
 
-1. Load `SKILL.md`; screen each `evals.json` prompt (ids 1-13).
+1. Load `SKILL.md`; screen each `evals.json` prompt (ids 1-15).
 2. Capture each output verbatim to `evals/iteration-N/NN.md` (NN = the fixture id).
-3. Score each against §4. Record pass/fail + the specific criterion that failed.
-4. On a failure, fix `SKILL.md` or the implicated reference (not the test), then
-   re-run the affected case. Aim for 2–3 cycles.
-5. After the cases pass, confirm the `description` frontmatter triggers on
+3. Run `evals/scan_reports.py` on the folder, then score each report against §4. Record
+   pass/fail + the specific criterion that failed.
+4. **Reproduce before fixing.** On a FAIL, rerun that fixture twice more on the same
+   SKILL.md. Change `SKILL.md` or a reference only if at least 2 of the 3 runs fail on the
+   same criterion. A FAIL that doesn't repeat is a watch item in `ROADMAP.md`, not a fix.
+5. **Fix the test only when it contradicts the skill.** If a fixture's expectation conflicts
+   with a SKILL.md rule, align the fixture and `checks.json` instead, and log it in
+   `ROADMAP.md` as a test change made after seeing a result.
+6. **Full suite after every change.** After any edit to `SKILL.md` or a reference, rerun all
+   15 fixtures once before the next edit. A targeted rerun can confirm a fix; only a full
+   run can clear the gate.
+7. After the cases pass, confirm the `description` frontmatter triggers on
    "analyze this deal", "is this worth pursuing", "what should I ask the GP".
+
+Added 2026-11-14, after iterations 11–13 changed SKILL.md on single runs and tested each
+change only on the fixtures it targeted, and iteration 14 then found a FAIL outside them.
+
+### 7.1 Verdict labels
+
+SKILL.md has four verdicts: **Pursue**, **Pursue with conditions**, **Pass** (on the merits)
+and **Pass as presented — insufficient disclosure**. Each fixture's accepted labels are
+listed in `evals/checks.json`, and `scan_reports.py` checks the top verdict of every report
+(the `overall_verdict` field in JSON output) against that list. The grader does not
+re-judge the label; it grades everything else.
+
+Which "Pass" applies follows SKILL.md's verdict rule, in its order:
+1. A GP-behavior or Structural RED (`03`'s first two sections) resting on stated terms that
+   no GP answer could cure is a merits **Pass**. Fixture 08 (zero co-invest, a prior SEC
+   action, a 50% promote with no clawback) accepts only that.
+2. Otherwise, where the `01` essentials are substantially absent (maturity and refi items the
+   triggers probe don't count), "as presented" is correct, so a fixture whose deal omits
+   them accepts it (02, 04, 05, 06, 07, 09). Fixture 06's one GP-behavior or Structural
+   flag, `GEN-06` (a 5% development fee plus 4% construction management), is YELLOW-RED and
+   its affiliate half is unstated, so a GP answer could cure it and rule 1 doesn't decide it;
+   its other REDs are Financial and Disclosure flags.
+3. Fixture 15 is fixture 01 plus a stated refi plan, so it accepts what 01 accepts.
+
+The J-curve pair (10, 11) is marked `"pair"` and judged on the comparison, not the label;
+the scanner still flags a pair report whose section 10 contradicts its top verdict. An id
+missing from `checks.json` fails the scan, and an id in its `"json_only"` list (14) fails
+unless the report is the JSON object alone. Private-credit reports (05, 13) may cite `HML-`
+flags: SKILL.md routes private credit to `GEN-`, `CREDIT-` and `HML-` flags, matching `03`'s
+"Hard money / private credit" section and `04`'s `Q-RISK-05`. Settled 2026-11-29, after
+graders split on whether those citations failed §4.1 (see ROADMAP).
+`scan_reports.py --self-test` checks the label
+reader against known phrasings, including a disclosure Pass written as "Pass (insufficient
+disclosure)"; run it after any change to the scanner.
 
 ---
 
 ## 8. Scoring and exit bar
 
-A case **passes** when all five universal criteria (§4.1–4.4, §4.7) hold, plus the
-conditional criterion that applies to it (§4.5 Tier-4, §4.6 clean). The suite
-**clears** when all 11 pass after ≥2 iteration cycles, with iteration logs retained
+A case **passes** when its verdict label is accepted (§7.1), all five universal criteria
+(§4.1–4.4, §4.7) hold, and the conditional criterion that applies to it holds (§4.5 Tier-4,
+§4.6 clean). The suite **clears** when a full run on one SKILL.md text passes every case,
+except at most one FAIL that then fails to repeat in two reruns (§7 step 4), with iteration logs retained
 in `iteration-N/`. This is the Phase-4 content gate; the PR does not open until it
 clears.
 

@@ -1,0 +1,60 @@
+{
+  "note": "Accepted top-verdict labels per evals.json id, checked by scan_reports.py. TESTING-PLAN.md section 7.1 explains the choices. \"pair\" marks the J-curve pair (ids 10 and 11), judged on the comparison, not the label; an id missing here fails the scan. \"json_only\" lists ids whose report must be the JSON object alone. Dev-only; never ships.",
+  "accepted_verdicts": {
+    "1": [
+      "Pursue with conditions"
+    ],
+    "2": [
+      "Pass as presented",
+      "Pursue with conditions"
+    ],
+    "3": [
+      "Pursue",
+      "Pursue with conditions"
+    ],
+    "4": [
+      "Pass",
+      "Pass as presented"
+    ],
+    "5": [
+      "Pass",
+      "Pursue with conditions",
+      "Pass as presented"
+    ],
+    "6": [
+      "Pass",
+      "Pursue with conditions",
+      "Pass as presented"
+    ],
+    "7": [
+      "Pass as presented",
+      "Pursue with conditions"
+    ],
+    "8": [
+      "Pass"
+    ],
+    "9": [
+      "Pass as presented"
+    ],
+    "10": "pair",
+    "11": "pair",
+    "12": [
+      "Pursue",
+      "Pursue with conditions"
+    ],
+    "13": [
+      "Pursue",
+      "Pursue with conditions"
+    ],
+    "14": [
+      "Pursue",
+      "Pursue with conditions"
+    ],
+    "15": [
+      "Pursue with conditions"
+    ]
+  },
+  "json_only": [
+    "14"
+  ]
+}
