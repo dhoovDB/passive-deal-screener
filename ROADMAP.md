@@ -103,7 +103,7 @@ first BLOCK, cut from `upstream/dev` at `c00432d0`.
    review reports are posted unedited as a comment, with local paths shortened to
    `<local scratchpad>` to keep the username out; the first three are summarized in `0bb485f`'s
    message.
-7. **Owner, still open:** delete the remote branch `claude/peaceful-fermi-e5ciyh` (step 3).
+7. **Done 2026-11-29: stale remote branch deleted** (`claude/peaceful-fermi-e5ciyh`, by the owner).
 
 **Watch items for a later cycle:**
 - `GEN-07` fires in every fixture 01/15 report with leverage undisclosed, grounded in the `05`
