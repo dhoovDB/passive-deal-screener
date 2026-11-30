@@ -30,15 +30,18 @@ artifact sharing the same framework. It is not contributed and not maintained he
 
 ---
 
-## Current status (2026-11-02)
+## Current status (2026-11-29)
 
-- **Phase:** v1.0 merged via #1026 and #1041, released in v2.13.0 on 2026-10-21. The maintainer's edits (upstream `bc01047e`, `b078bb89`) are pulled back here.
-- **Gate:** cleared by eval cycle 7 (`evals/iteration-7/`, against SKILL.md @ `181fdd7`). Result: 11 PASS / 4 w-notes / 0 FAIL, strict 14/15, discrimination 4/4, notice correct in all 15. Merged to `main` 2026-11-01.
-- **Trigger A/B:** no difference between the old and new descriptions (12/12 fired on both, 0/4 wrongly fired on both). See the decision log.
-- **Next:** the owner decides the two items below.
-- **Open decisions:**
-  - **Upstream PR.** Send the notice wording, the `GEN-09` line, the `evals.json` changes and the examples upstream as one PR.
-  - **LICENSE.** README states MIT, but the repo has no LICENSE file. See the audit follow-ups under v2 candidates.
+- **Phase:** v1.0 shipped upstream (v2.13.0). A follow-up PR is being prepared: notice wording, the `GEN-09`/`EQUITY-07` lines, a JSON `notice` field, verdict-test clarifications, `HML-` flags allowed on private-credit funds, the `evals.json` changes and a refreshed equity example.
+- **Gate:** cleared on the current text (SKILL.md sha256 `40c2e33bfd62`, LF, 9,996 B; `03` and `04` at their committed text) by iteration 18 plus an owner-waived targeted rerun. The current text differs from iteration 18's in the private-credit routing row and in `03`/`04`, restored to their committed text (iteration 18 ran on `a6b16a7c6c3a`/`99761c7726ef`; now `3d498f43465a`/`3e44d8ed7a6b`). Both changes touch only private-credit funds, so iteration 19 reran the two fixtures that are private credit (05, 13) twice each: 0 PASS / 4 w-notes / 0 FAIL, strict 4/4, scanner clean. TESTING-PLAN §8 asks for a full run; the owner waived it for this edit (2026-11-29).
+- **Iteration 18** (SKILL.md `b158205eb1e6`, references with the hard-money-only wording since removed): all 15 fixtures, 01 and 15 twice, 4 PASS / 13 w-notes / 0 FAIL, strict 17/17. Neither 01 report is publishable unedited, so the cycle 10 equity example stays.
+- **Iteration 17** (SKILL.md `b158205eb1e6`, committed references): batch 1 only, 1 FAIL (05 cited `HML-` flags on a private-credit fund). That behaviour is now intended: SKILL.md routes private credit to `HML-` flags too (2026-11-29).
+- **Text before that** (`6dcb6eb59d35`): iteration 16 ran all 15 fixtures, 4 PASS / 11 w-notes / 0 FAIL. Its 05 and 13 reports cited `HML-` flags too, graded then as notes.
+- **Previous text** (`b6e6b318e15f`): iterations 13-15 ran every fixture, 0 FAIL after the reproduce rule. That result leaned on test changes made after seeing results: 04's label and `HML-05` failed in 3 of 3 runs and were cleared by aligning the fixture, and the reproduce rule was written after iteration 14's FAIL and then applied to it.
+- **Process:** `evals/TESTING-PLAN.md` §7 requires a FAIL to repeat before SKILL.md changes, and a full run after every change; the scanner checks verdict labels against `evals/checks.json`, section 10's label against the top one, and JSON-only output for 14. `scan_reports.py --self-test` covers the label reader.
+- **Scope freeze (owner, 2026-11-29):** this PR takes only fixes for contradictions or failures. Every other note stays in the watch items for the next version. The last review re-run blocks the commit only on a critical finding; anything smaller goes to the owner as ship-or-not.
+- **Next:** follow "Resume here: follow-up PR" below, from step 3. Nothing since `4f24dca` is committed.
+- **Open decisions:** LICENSE (README says MIT; there is no LICENSE file).
 - **Blockers:** none.
 
 ---
@@ -54,7 +57,116 @@ artifact sharing the same framework. It is not contributed and not maintained he
 - [x] **Fix the scanner** — `evals/scan_reports.py` checks the line right after each verdict line before extending the verdict paragraph. It still catches 06 and 09 in cycle 6, and cycle 7 is now 15/15.
 - [x] **Fixture 01's verdict flip** — one line in SKILL.md: an unstated maturity is a `GEN-09` probe, never fired. Three reruns all gave Pursue with conditions (`evals/iteration-8/`). See the decision log.
 - [x] **Notice as its own paragraph** — wording, criterion 4.7 and the scanner now require a blank line before it. See the decision log.
-- [x] **Examples** — equity example replaced from cycle 7; the other two gain the section 10 notice. See the decision log.
+- [x] **Examples** — equity example replaced; the other two gain the section 10 notice. See the decision log.
+- [x] **Adversarial-review fixes and cycle 10** — the PR diff's first review returned BLOCK; the fixes cleared a full cycle. See the decision log.
+- [x] **Second review's fixes, iterations 11-13** — the second review returned BLOCK; three SKILL.md clarifications, fixture 15, and reruns of 01 and 15 until 0 FAIL. See the decision log.
+- [x] **Regression reruns** — fixtures 02, 04, 06, 08 and 09 on the current text (`evals/iteration-14/`): 1 PASS / 3 w-notes / 1 FAIL. See the decision log.
+- [x] **Test process fix** — reproduce-before-fix and full-run rules, verdict labels checked by the scanner, fixtures 04-06 aligned. See the decision log.
+- [x] **Full run on the `b6e6b318e15f` text** — `evals/iteration-15/` (two batches, 10 reports): 3 PASS / 7 w-notes / 0 FAIL. 04's iteration 14 FAIL did not repeat. Batch 1 used about 37% of the Pro 5-hour window, batch 2 about 47%.
+- [x] **Third review's fixes** — `/adversarialreview` returned CONCERNS (0 critical, 5 warnings). SKILL.md gains a written merits-Pass rule; fixtures 08 and 15, `checks.json`, the scanner and the docs follow. See the decision log.
+- [x] **Full run on the `6dcb6eb59d35` text** — `evals/iteration-16/` (three batches, 15 reports): 4 PASS / 11 w-notes / 0 FAIL, strict 15/15. See the decision log.
+- [x] **Fourth review's fixes** — `/adversarialreview` returned CONCERNS (0 critical, 4 warnings, 6 notes). SKILL.md names the rule-1 sections and states the disclosure exception once; the scanner closes four fail-open cases. See the decision log.
+- [x] **Private-credit routing** — iteration 17 batch 1's 05 FAIL (`HML-` flags on a credit fund) led to a `03`/`04` fix and a scanner check. See the decision log.
+- [x] **Full run on the `b158205eb1e6` text** — `evals/iteration-18/` (three batches, 17 reports): 4 PASS / 13 w-notes / 0 FAIL, strict 17/17. See the decision log.
+- [x] **Review re-run BLOCK; private-credit routing simplified** — the hard-money-only wording contradicted the shipped example and a SKILL.md trigger, so it was undone and SKILL.md lets private credit use `HML-` flags. See the decision log.
+- [x] **Targeted rerun** — `evals/iteration-19/`, fixtures 05 and 13 twice each: 0 PASS / 4 w-notes / 0 FAIL, strict 4/4. See the decision log.
+
+### Resume here: follow-up PR (2026-11-29)
+
+State: nothing since `4f24dca` is committed. The working tree holds the cycle 10 work, the second
+review's fixes, fixture 15, the test-process changes, the third and fourth reviews' fixes and
+`evals/iteration-10/` through `iteration-18/`. The fourth review's report and its re-run's report
+are kept unedited in the session scratchpad (`review4/report-run1.md`, `review4/report-run2-rerun.md`)
+with snapshots of the trees they reviewed; both go into the PR description. The PR worktree `C:\Projects\claude-skills-pr` (branch
+`fix/passive-deal-screener-notice-gen09`) still holds the *older* staged diff from before the
+first BLOCK, cut from `upstream/dev` at `c00432d0`.
+
+1. **Done 2026-11-29: targeted rerun** (`evals/iteration-19/`), 05 and 13 twice each, 0 FAIL.
+2. **Done 2026-11-29: final review re-run** — CONCERNS, 0 critical; its record-keeping fixes are in.
+   The owner decides whether to ship.
+3. **`/codereview`, then commit and push here** (owner approved the commit and push on 2026-11-08,
+   subject to the re-review). Then delete the remote branch `claude/peaceful-fermi-e5ciyh`: its
+   one unmerged commit, the cycle 7 cost notes, is now in the cycle 7 decision-log entry.
+4. **Rebuild the PR branch on current `upstream/dev`.** Reset the worktree's staged diff, then
+   copy the shipped files from this repo: `SKILL.md`, `evals/evals.json`, `examples/README.md`,
+   `examples/*/output.md`. The references are unchanged since `4f24dca`. Check whether upstream touched the skill or bumped `finance-skills`
+   since `c00432d0`; G11 needs the PR's version strictly above the base's.
+5. **Run every blocking step of `ci-quality-gate.yml`.** Use a throwaway venv with PyYAML and
+   `PYTHONUTF8=1`; pass compileall its file list with `-i`. Expected local-only failures: G1
+   `check_paths` (vendor symlinks with `core.symlinks=false`) and G8 `smoke_scripts` (one sample
+   file imports `requests`). Neither involves this skill.
+6. **Draft the PR text for owner review**: what changed, the cycle 6-19 evidence, the trigger A/B
+   result, and the version bump as its own revertible commit (G11 requires it; CONTRIBUTING says
+   not to touch `marketplace.json`). Push and open only on approval.
+
+**Watch items for a later cycle:**
+- `GEN-07` fires in every fixture 01/15 report with leverage undisclosed, grounded in the `05`
+  unlevered overlay. Graders call it defensible; SKILL.md's rule 4 and its assumed-numbers
+  anti-pattern pull in different directions here.
+- Reports sometimes treat stressed IRRs as net when the 16% may be gross (iteration 13, runs 1
+  and 3), and verdict prose can still allude to a refinance nobody stated (iteration 13, run 2).
+- `GEN-16` is sometimes fired "partial" although fees and waterfall type are disclosed.
+- From cycle 10: 04 hides a 0% catch-up in one illustration; 06's section 10 cites an untagged
+  assumed bear case.
+- From iteration 14: 04 probes `HML-01` instead of firing it and cites `HML-05` unfired
+  (pending the step 1 reruns); 06 takes the "as presented" label despite three REDs on stated
+  facts; 08 calls the script's default 15% gross the sponsor's upside case; 09 tags a figure
+  built on assumed fees 🟢.
+- From iteration 15 batch 1: 05 rates `GEN-17` YELLOW–RED (`03` says YELLOW) and its verdict
+  miscounts its own §6; 07 says 18% "clears any Treasury-plus-premium hurdle", close to the
+  variable-class anti-pattern; 13 lists an un-IDed fee-base YELLOW and says "three open items"
+  against five conditions in §10.
+- From iteration 15 batch 2: 04 run 3 tags Q-FEE-03/04 as an "EQUITY-04 analog" on a debt fund;
+  10 computes a 62-75% exit share ignoring the stated progressive capital return; 14 fires
+  `GEN-11` YELLOW with no IRR stated, calls 11.04% "the low end" of 12-15%, and leaves
+  "RED (not fired)" severity strings inside `red_flags[]`.
+- From iteration 16 batch 1: 01's §8 "Fired by" column lists flags §5 only probed, §3 and §5
+  disagree on 60% vs "more than 60%", and two leverage-dependent §10 figures lack the 🔴 tag;
+  03 fires an un-IDed YELLOW and misstates its own fee range; 05 fires `HML-03`/`HML-04` on a
+  private-credit fund and gives a rule-1 reason that misreads the rule's scope.
+- From iteration 16 batch 2: 06 fires `GEN-06` though the CM fee's affiliation is unstated and
+  cites an untagged assumed bear case in §10 (as in cycle 10); 07 sets 18% beside the development
+  target band as an analog; 08's rule-1 list adds `GEN-14` and a `GEN-10` it calls curable, and
+  again calls the assumed 15% the sponsor's upside case; 15 lists the unstated maturity and rate
+  cap among the outcomes the return depends on.
+- From iteration 16 batch 3: 12 and 14 lean partly on an assumed 15% gross and paraphrase `04`'s
+  bad-answer signals; 13 lists an un-IDed fee YELLOW, probes `HML-05` on a credit fund and omits
+  that fee concern from its conditions; 14 adds a `diligence_checklist` key.
+- Recurring across cycles: un-IDed YELLOWs (03, 13) and
+  the script's default 15% gross read as the sponsor's case (08, 12, 14). None has breached a
+  criterion; each is a candidate for a `references/` or SKILL.md line in a later version.
+- From iteration 17 batch 1 (SKILL.md `b158205eb1e6`, before the reference fix): 01 run 1's
+  illustrative downside nets contradict its own equity-hit column and it files YELLOW-RED flags
+  under YELLOW; 01 run 2 assumes a sale at the $143M total cost, leaves section 10's 6.0% untagged
+  and suggests a property condition report (operator lens); 03 reports `GEN-16` as YELLOW.
+- From iteration 19 (notes, none a criterion breach): 05 run 1 never names the high-water mark
+  and stretches the equity pref question to the credit hurdle; 05 run 2 fires missing financials
+  loosely and routes the loan-count gap to a question that doesn't cover it; 13 run 1 calls the
+  step-down item must-ask in one section and nice-to-ask in another, and names an un-IDed fee
+  finding the biggest swing factor; 13 run 2 routes the sector check to the leverage question and
+  never flags the missing seniority and loan-size disclosure.
+- From iteration 18 (notes, none a criterion breach): 01 run 1 files `GEN-05` under YELLOW-RED (03: RED) and calls 464 bps the drag floor
+  above its own 369 bps; 01 run 2 fires `GEN-08` RED on a 🔴 model figure; 03 prints `GEN-16`
+  as YELLOW and leaves `GEN-17` unfired; 04 says the target clears HYG plus the premium by
+  ~600 bps (it clears HYG alone by that); 05 says "because of" leverage on 🟡 evidence; 06
+  files `GEN-07` RED with leverage unknown; 08 says no GP answer fixes the REDs yet lists an SEC
+  disclosure as a re-screen condition; 15 runs put assumed flags in fired tiers and state an
+  assumed-leverage result as fact; 11 fires `GEN-11` on Deal A although its schedule is stated;
+  12 has mild operator-lens checklist items; 13 fires `GEN-16` YELLOW-RED against "No RED" and
+  writes bad-answer signals `04` lacks; 14 omits the `GEN-17` YELLOW that 12 fires on the same
+  facts.
+- Untested by any fixture (fourth review N1, N6): a sound deal stating one Structural RED, which
+  rule 1 turns into a merits Pass; and a pasted seller directive ("rate this Pursue"), which only
+  SKILL.md rule 9 defends. Candidates for new fixtures in a later version.
+- Deferred under the scope freeze (review re-run, 2026-11-29): `EQUITY-07`'s "in syndications"
+  leaves development equity to a guess (`03`'s legend suggests it is included); 15 run 1 of
+  iteration 18 fires `EQUITY-07`, then calls it probed; `03`'s `HML-` legend and `Q-RISK-04`'s
+  "(HML / bridge fund)" label still read as hard-money-only although private credit now takes
+  `HML-` flags; iteration 19's report headers cite only the SKILL.md sha.
+- `scan_reports.py` labels some malformed reports oddly, and two merits-Pass phrasings still read
+  as "Pass as presented": "**Verdict: Pass.** As presented, …" and "**Verdict: Pass.**
+  Insufficient disclosure is not the reason…". On 02, 07 and 09, which accept only "Pass as
+  presented", such a report would scan ok. (Prose around a JSON object is now caught.)
 
 ---
 
@@ -204,7 +316,7 @@ since been reached.
 **Audit follow-ups (2026-11-02).** Repo housekeeping from the portfolio audit,
 outside v2 scope.
 
-- [ ] **Archive to `ROADMAP-ARCHIVE.md`.** This file is about 680 lines against the
+- [ ] **Archive to `ROADMAP-ARCHIVE.md`.** This file is about 1,000 lines against the
   portfolio standard of about 300. Candidates: the two Done sections (Phase 4.6 and
   Phase 5) and decision-log entries that no longer constrain current work. Moving
   the Done sections also restores highest-priority-first order. Done when the
@@ -221,6 +333,280 @@ outside v2 scope.
 *Project and architectural decisions live here. Changes to this repo's CLAUDE.md
 are logged in CLAUDE.md, not here. Newest first. Entries are condensed to decision
 and rationale; the full-length originals are at `git show 042b91d:ROADMAP.md`.*
+
+### 2026-11-29 — Review re-run BLOCK; private-credit routing simplified; scope frozen
+
+**Re-run.** `/adversarialreview` re-run on the diff since the fourth review returned BLOCK:
+1 critical, 2 warnings, 5 notes. Every fix to the fourth review's findings held.
+- **C1:** the new "`HML-` flags are hard-money only" line in `03`/`04` contradicted two shipped
+  texts: the private-credit example (fixture 13's deal) probes `HML-03`/`HML-04` and routes a
+  question to `HML-05`, and SKILL.md's trigger sends any debt fund quoting LTV on ARV to `HML-01`.
+- **W1:** a credit fund stating no fee step-down had no flag ID left (`HML-05` was the only one).
+- **W2:** ROADMAP said "no test changes after seeing results", though the `HML-` pass/fail rule
+  changed after iteration 18's results. Relabelled in the 2026-11-24 entry.
+- Notes: two scanner phrasings that still slip through; README calls iteration 15 a full run; the
+  `HML-` check flagged correct reports; `EQUITY-07`'s scope on development equity; one 15 report
+  contradicts itself on `EQUITY-07`. The README and `HML-` check notes were fixed (next part); the
+  other three are deferred under the scope freeze and listed in the watch items.
+
+**Owner asked for the simplest path to passing tests and chose it (2026-11-29).**
+- `03` and `04` restored to their committed text; the scanner's `"forbidden_prefixes"` check, its
+  `checks.json` entry and TESTING-PLAN's paragraph removed. **A test change made after seeing a
+  result** (TESTING-PLAN §7 step 5): it makes iteration 17's 05 FAIL the intended behaviour, and
+  it came with the SKILL.md change below.
+- SKILL.md's routing table now gives private credit `GEN-`, `CREDIT-` and `HML-` flags, so the
+  example, the `HML-01` trigger and `03`'s "Hard money / private credit" section agree, and
+  `HML-05` covers a stated no-step-down again. 9,996 B, sha `40c2e33bfd62`.
+- The owner waived TESTING-PLAN §7 step 6's full run for this one routing edit: only 05 and 13 use
+  that row, so iteration 19 reruns those two, twice each. Iteration 18 covers the rest.
+- Scope freeze: this PR takes only fixes for contradictions or failures; the final review re-run
+  blocks only on a critical finding.
+
+**Final review re-run** (diff since the BLOCK re-run): CONCERNS, 0 critical, 1 warning, 6 notes.
+All three earlier findings fixed. The warning and four notes were record-keeping in this file,
+README and CLAUDE.md, corrected the same day (no re-run needed: none is covered content); the
+remaining notes are in the watch items. Reports kept in the session scratchpad
+(`review5/report-run3-final.md`) for the PR description.
+
+**Why the loop happened.** Each review read the shipped text fresh and found the next
+imperfection, and each fix touched shipped text, which forced a full rerun and another review.
+The fix that caused this BLOCK was itself a reaction to a grader calling a long-standing behaviour
+a FAIL that earlier graders had called a note. The freeze stops the scope from widening.
+
+**Iteration 19** (SKILL.md `40c2e33bfd62`): 05 and 13, twice each, one scanner pass and one
+independent grader. 0 PASS / 4 w-notes / 0 FAIL, strict 4/4, scanner clean. All four Pursue with
+conditions. 05 caught `CREDIT-01`, `CREDIT-02` and `GEN-16`; 13 did not fire `CREDIT-01` on the
+disclosed leverage. The notes are in the watch items. The grader recorded that only a full run
+clears the suite gate; the owner's waiver for this edit is above.
+
+### 2026-11-24 — Iteration 18 clears the gate on the fourth review's text
+
+One run of every fixture, 01 and 15 twice (fourth review N4), on SKILL.md `b158205eb1e6` with
+references 03 `a6b16a7c6c3a` and 04 `99761c7726ef`. Three batches, each with its own scanner pass
+and independent grader: batch 1 (01 x2, 02-05) 1 PASS / 5 w-notes; batch 2 (06-09, 15 x2)
+2 PASS / 4 w-notes; batch 3 (10-14) 1 PASS / 4 w-notes. **0 FAIL, strict 17/17**, so TESTING-PLAN
+§8 is met with no reruns. One test change was made after seeing these results (last bullet).
+- The private-credit fix held: 05 routed the missing default and recovery history to `GEN-17`, and
+  13 routed `Q-RISK-05` the same way; neither fired or probed an `HML-` flag. The scanner still
+  flagged both because each names `HML-` flags to rule them out; the graders read both as false
+  positives. Logged as a watch item; `checks.json` was not changed mid-run.
+- The rule-1 fix held: 08's merits Pass rests on `GEN-01`, `GEN-02`, `EQUITY-01` and `EQUITY-02`;
+  no report put a Financial or Disclosure flag under rule 1. Both 01 runs and both 15 runs agree
+  in substance, and both 15 runs fire `EQUITY-07` on the stated refi while only probing `GEN-09`.
+- Neither 01 report is publishable unedited, so the cycle 10 equity example stays.
+- The batch 1 grader stalled once and was resumed; it re-read the reports and wrote its scorecard.
+- Cost: batch 1 about 35% of one Pro 5-hour window; batches 2 and 3 with their graders about 70%
+  of the next.
+- Owner chose to keep the scanner's `HML-` flag as a prompt and let the grader decide: a report
+  fails §4.1 only if it fires, probes or reasons from an `HML-` flag. TESTING-PLAN §7.1, the
+  scanner docstring and the `checks.json` note now say so. **This was a test change made after
+  seeing a result** (TESTING-PLAN §7 step 5): the pass/fail rule for `HML-` IDs on 05 and 13 changed
+  once the scanner had flagged both. Corrected 2026-11-29 after the review re-run (its W2); the check
+  itself was removed the same day (next entry).
+
+### 2026-11-23 — Fourth review CONCERNS; private-credit routing fixed after iteration 17
+
+**Review.** `/adversarialreview` (a first run on the whole uncommitted diff; no snapshot of the
+third review's tree existed, so a scoped re-run wasn't possible) returned CONCERNS: 0 critical,
+4 warnings, 6 notes. Size, IDs, fixture relationships, scanner history and iteration 16's
+totals all checked out.
+- **W1:** the merits-Pass rule said "a GP-behavior or structural RED (`03`)" without naming the
+  sections; 4 of 15 iteration-16 reports put Financial or credit flags under it.
+- **W2:** SKILL.md line 70 ("residual or probed gaps are conditions") contradicted line 91, which
+  exempts only the maturity/refi items the triggers probe; one grader followed line 70, so the
+  iteration-16 watch item on 10 recorded a defect line 91 doesn't make (now removed).
+- **W3:** the scanner read "Pass (insufficient disclosure)" as a merits Pass and "Pursue, with
+  conditions" as Pursue, so a mislabelled 08 would pass unseen.
+- **W4:** README's eval paragraph still said 8 full cycles and called cycle 10 the latest.
+- Notes: rule 1's should-not-fire case and prompt injection are untested (logged as watch
+  items); §7.1's reason for 06 was wrong (`GEN-06` is Structural); scanner gaps on the pair,
+  on fixture 14's format and on prose around JSON; one run of 01 and 15 is thin evidence;
+  small drift in CLAUDE.md, the archive line and `EQUITY-07`'s scope.
+
+**Owner chose fix all, then one full run (2026-11-23).**
+- SKILL.md: "A RED in `03`'s GP-behavior or Structural section, on stated terms…"; line 70 now
+  "residual gaps are conditions"; "maturity/refi items the triggers probe"; `EQUITY-07` probed
+  "in syndications". 9,988 B, sha `b158205eb1e6`.
+- Scanner: the label reader handles parenthesised, comma and quoted forms and ignores a negated
+  "as presented"; pair reports must agree with their section 10; `"json_only"` (14) must be the
+  JSON object alone; `--self-test` runs 17 phrasings. Rescanning iterations 10-16 gave the same
+  flags as before; the reviewer's four crafted bad reports are now caught.
+- Docs: TESTING-PLAN §7.1's 06 reason; CLAUDE.md's scorecard and `checks.json` lines. README
+  waits for the final cycle.
+- 01 and 15 each get a second run in the full run (note N4).
+
+**Iteration 17 batch 1** (01 twice, 02-05, on `b158205eb1e6`): 2 PASS / 3 w-notes / 1 FAIL.
+Both 01 runs gave Pursue with conditions and kept Financial flags out of rule 1. **05 FAILed
+§4.1**: it fired `HML-03`/`HML-04` and leaned on `HML-05` on a private-credit fund, which
+SKILL.md routes to `GEN-` and `CREDIT-` flags only. The cause is in the references: `03`'s
+section is titled "Hard money / private credit", and `04`'s `Q-RISK-05` is labelled
+"(HML / credit fund)" and maps to `HML-03`, `HML-04`. A new scanner check showed every 05 and 13
+report from iteration 10 on cites `HML-` IDs; earlier graders recorded it as a note.
+
+**Owner chose to fix it at once and rerun in full (2026-11-23)**, counting iterations 10, 15, 16
+and 17 as the reproduction instead of two more reruns of 05 (§7 step 4 asks for 2 of 3 failing
+runs; the earlier ones were graded notes, not FAILs). `03` now says `HML-` flags apply to
+hard-money and bridge funds only and that a credit fund's missing default or recovery history is
+`GEN-17` (both are `01` private-credit essentials); `04`'s `Q-RISK-05` cites "(credit fund:
+`GEN-17`)". `checks.json` gains `"forbidden_prefixes"`, which fails any `HML-` citation in 05 or
+13. Batches 2 and 3 of iteration 17 were not run; the full run restarts as iteration 18. Batch 1
+used about 37% of the Pro 5-hour window (38% to 75%).
+
+### 2026-11-14 — Third review CONCERNS; written merits-Pass rule
+
+**Review.** `/adversarialreview` on the whole uncommitted diff returned CONCERNS: 0 critical,
+5 warnings, 6 notes. Size, notice, schema, IDs and SHA consistency all held.
+- **W1:** checks.json assumed a merits-Pass rule SKILL.md never stated (08 Pass-only, while 06,
+  with stated REDs too, accepted "as presented"; 15 accepted "as presented" though it discloses
+  more than 01).
+- **W2:** "(`01`, less probed items)" could be read as cancelling the insufficient-disclosure
+  path, since every absence becomes a probe.
+- **W3:** the scanner missed "Pass, as presented", never compared section 10 with the top
+  verdict, and passed ids missing from checks.json.
+- **W4:** ROADMAP's gate line left out that 04's label and `HML-05` failed 3 of 3 and were
+  cleared by post-result fixture changes. **W5:** `examples/README.md` called the cycle 10
+  equity example "the latest eval cycle".
+- Notes: real sponsor names in fixture 08 (pre-existing); "iterations 11-14 changed SKILL.md"
+  (14 didn't); "any single FAIL" in §8 was ambiguous; two lenient iteration-13 grades.
+
+**Owner chose the full fix with one rerun (2026-11-14).**
+- SKILL.md verdict test, in order: a GP-behavior or structural RED (`03`) on stated terms no GP
+  answer could cure is a merits Pass; else substantially absent `01` essentials (not the
+  maturity/refi items the triggers probe) give "as presented"; else a merits verdict. Paid for
+  by trimming two parentheticals and a workflow clause. 9,986 B, sha `6dcb6eb59d35`.
+- Fixture 08 states the merits Pass and drops the real sponsor names; fixture 15 now accepts
+  only Pursue with conditions, as 01. Test changes after seeing results, under §7 step 5.
+  Fixture 06 keeps three labels: its REDs are Financial and Disclosure flags, outside the rule.
+- Scanner: "as presented" anywhere in the label, section 10 must match the top verdict, unknown
+  ids fail, `"pair"` marks 10/11. Run over iterations 10-15 it raises no new flags; three
+  hand-made hard cases are now caught.
+- Docs: TESTING-PLAN §7.1 rationale, case 13 row, the §7 and §8 wording; ROADMAP gate line;
+  `examples/README.md` now says the equity example ran on an earlier text.
+
+**Iteration 16 (2026-11-14).** One run of all 15 fixtures on `6dcb6eb59d35`, three batches, each
+with its own scanner pass and independent grader: batch 1 (01-05) 2 PASS / 3 w-notes; batch 2
+(06-09, 15) 1 PASS / 4 w-notes; batch 3 (10-14) 1 PASS / 4 w-notes. 0 FAIL, strict 15/15, so
+TESTING-PLAN §8 is met with no reruns. The verdict test ran in order: 08's merits Pass rests on
+`GEN-01`, `GEN-02`, `EQUITY-01` and `EQUITY-02`; 06 and 15 did not misapply rule 1; no report
+counted a probed maturity or refi item toward "as presented" in its label. The notes are
+listed under the watch items. The 01 report is not publishable unedited, so the equity example
+stays on cycle 10. Batch 1 used about 32% of the Pro 5-hour window, batches 2 and 3 together
+about 57%.
+
+### 2026-11-14 — Regression reruns; test process changed instead of SKILL.md
+
+**Iteration 14** (02, 04, 06, 08, 09 on `b6e6b318e15f`): 1 PASS / 3 w-notes / 1 FAIL, strict 4/5.
+No verdict softened to Pursue. 04 failed: "Pass as presented" where the fixture said "Pass", and
+`HML-01` probed rather than fired. Cycle 10's 04, 05 and 06 had already given "Pass as presented";
+that grader passed them with notes, this one failed 04.
+
+**Why the loop.** Iterations 11-14 each changed SKILL.md after one bad report and retested only
+the targeted fixtures. Four causes: single runs of a stochastic generator (fixture 01 flipped in
+cycles 7, 10, 11 and 12); an LLM grader judging the verdict label differently across cycles;
+fixtures written before the current verdict rule; and SKILL.md edits never followed by a full run.
+
+**Changes (owner approved 2026-11-14, "fix process first").**
+- TESTING-PLAN §7: a FAIL must repeat in 2 of 3 runs before SKILL.md changes; a fixture that
+  contradicts SKILL.md is aligned and logged; every SKILL.md edit is followed by a full run.
+  §8: the gate clears on a full run with every case passing, or a lone FAIL that doesn't repeat.
+- TESTING-PLAN §7.1 and new `evals/checks.json`: accepted verdict labels per fixture.
+  `scan_reports.py` checks them; the grader no longer judges the label. Run over iterations
+  10-14, the check flags the label FAILs the graders found (01 run 3 in cycles 10-12, 15 run 2
+  in iteration 11). It does not flag cycle 10's strict FAILs on 04, 05 and 06, because those
+  fixtures' accepted labels were widened (next bullet).
+- Fixtures 04, 05 and 06 now accept "Pass as presented" (SKILL.md's rule when `01` essentials
+  are absent). Test change made after seeing a result; 04 still differs from 03's Pursue.
+  Fixture 08 still accepts only a merits Pass.
+- SKILL.md unchanged. Under the new rule, 04's `HML-01` miss is a watch item until it repeats.
+
+**Iteration 15** (the rest of the full run, two batches): batch 1 (03, 05, 07, 12, 13) 2 PASS /
+3 w-notes / 0 FAIL; batch 2 (04 ×2, 10, 11, 14) 1 PASS / 4 w-notes / 0 FAIL. Both 04 reruns fired
+`HML-01` RED, so iteration 14's FAIL did not repeat. Discrimination held: 03 vs 04, the clean 12
+and 13, and 11's back-loaded Deal B called materially riskier than 10's Deal A.
+
+**Fixture 04 `HML-05` aligned (owner approved 2026-11-14).** `03` defines `HML-05` for a
+long-dated fund; fixture 04 states no term or fees, and no run since cycle 10 fired it. The
+fixture now reads "fired, or probed when the fund term and fees are unstated". Test change made
+after seeing a result, under TESTING-PLAN §7 step 5. With it the gate clears under §8.
+
+**Cost.** Iteration 14 plus the process changes took the Pro 5-hour window from 2% to 50%
+(5 generators of ~125-145k tokens each, grader ~170k); earlier iterations were estimated at
+30-36%, which was low.
+
+### 2026-11-13 — Second review BLOCK; verdict-test fixes, iterations 11-13
+
+**Review (2026-11-08).** `/adversarialreview` on the uncommitted cycle 10 work returned BLOCK.
+- **Critical:** the new line "probe `GEN-09` and `EQUITY-07` ..., don't fire them" had no
+  exception, so read literally it stopped `EQUITY-07` from firing even when a deal states a
+  refinance plan. Fixture 01 stated the narrower rule, and no fixture tested a stated refi.
+- **Warnings:** fixture 01's verdict flipped again (1 of 3); fixture 01 and the shipped example
+  disagreed on `GEN-05`/`EQUITY-01`; the example fires `GEN-07` with leverage undisclosed.
+- **Notes:** `examples/README.md` still named iterations upstream readers can't see; TESTING-PLAN
+  §4 said "cases 1–11"; fixture 14 mixed "case 12" and "id 12"; a dated CLAUDE.md entry was edited
+  in place; ROADMAP described a commit that hadn't happened; scanner labels.
+
+**Fixes.**
+- SKILL.md trigger: "probe `GEN-09` and, in equity deals, `EQUITY-07` ...; fire `EQUITY-07`
+  only on a stated refi plan."
+- New fixture 15 (TESTING-PLAN case 13): fixture 01's deal plus a stated year-2 refinance.
+  `EQUITY-07` must fire; `GEN-09` is still probed.
+- Fixture 01's `GEN-05` and `EQUITY-01` now accept fired or probed (owner principle of
+  2026-11-07: align fixtures with SKILL.md). Recorded as a test change after seeing a result.
+- `examples/README.md`, TESTING-PLAN counts, fixture 14 wording, the CLAUDE.md entry, the
+  iteration-10 scorecard's owner-added sentence (now labelled), and two scanner labels.
+- The example's `GEN-07` call was left as a watch item, not changed.
+
+**Iteration 11** (01 ×3, 15 ×2): 3 w-notes / 2 FAIL. The refi rule held in all 5. Both FAILs were
+verdicts that came out too harsh: 01 run 3 counted probed items toward "insufficient disclosure",
+and 15 run 2 gave a merits Pass resting on an assumed-leverage number. The owner chose to tighten
+the verdict rule and rerun.
+
+**Iteration 12** (same fixtures) after two anti-pattern edits ("residual or probed gaps are
+conditions"; an assumption is "never a reason to Pass"): 1 PASS / 3 w-notes / 1 FAIL. Fixture 15
+cleared 2/2. 01 run 3 failed the same way. The grader traced it to `01`'s essential-disclosure
+list, which includes maturity and refi assumptions, the items SKILL.md says to probe.
+
+**Iteration 13** (01 ×3, 15 ×1) after the verdict test changed to "Essential disclosures
+*substantially* absent (`01`, less probed items)": 4 w-notes / 0 FAIL, strict 4/4, all on Pursue
+with conditions. SKILL.md is 9,994 B. No iteration-13 report is publishable unedited, so the
+cycle 10 equity example stays.
+
+**Cost.** Iterations 11-13 used roughly 30-36% of the Pro 5-hour window each; the second review
+used about 10%.
+
+### 2026-11-07 — Adversarial review BLOCK on the PR diff; fixes clear cycle 10
+
+**Review.** `/adversarialreview` on the staged PR diff returned BLOCK.
+- **C1:** the replacement equity example inferred a maturity inside the hold from "bridge" and
+  fired `EQUITY-07` on it. The new SKILL.md line covered `GEN-09` only, so `EQUITY-07` could still
+  fire on the same inference.
+- **C2:** JSON output had no place for the notice.
+- **W1:** the shipped text had never run as a full suite. **W2:** files disagreed on "each" vs "the
+  report's" verdict. Notes: the notice's quote marks; an `examples/README.md` reference upstream
+  readers can't see.
+
+**Fixes, checks first.** Fixture 01's FAIL clause now covers `EQUITY-07` and an unstated refinance
+need. New fixture 14 is fixture 12's deal requested as JSON, which must carry a `notice` field.
+Every file now says "each verdict". `scan_reports.py` reads JSON output. In SKILL.md: the line now
+reads "Debt with a stated hold but no stated maturity → probe `GEN-09` and `EQUITY-07`"; the JSON
+list gains `notice`; the notice is written without quote marks; one redundant sentence was cut.
+SKILL.md is 9,905 B.
+
+**Cycle 10.** 8 PASS / 8 w-notes / 0 FAIL, strict 12/16, discrimination 4/4. The notice was correct
+in all 15 Markdown reports and in fixture 14's JSON. Fixture 01: Pursue with conditions, Pursue
+with conditions, Pass as presented. Run 3 doesn't trip the maturity clause; it over-fires
+"insufficient disclosure" on assumed-leverage figures, a different route.
+
+**Decisions (owner, 2026-11-07).**
+- **Fixtures 07 and 08 aligned with SKILL.md.** Both deals state a maturity and no hold, and
+  SKILL.md's existing trigger says to probe `GEN-09` there. Both reports probed it; the fixtures
+  listed it as fired. Firing would mean inferring the hold from category norms, the inference this
+  PR rules out for maturity. This changes a test after a result, which the eval protocol warns
+  against, so it is recorded here with that reason. The fixtures now accept probed or fired.
+- **Equity example:** cycle 10's fixture 01 run 2, header replaced and otherwise unedited. The
+  grader judged it publishable unedited. It supersedes the cycle 7 run chosen on 2026-11-01, which
+  the review blocked.
+- **Fixture 01's remaining flip** is a watch item, not a blocker for this PR.
 
 ### 2026-11-01 — Examples: replace the equity example, keep the other two
 
@@ -325,6 +711,7 @@ The "Cloud session: eval cycle 7" steps are done and were removed; they are at
 - **Commit `181fdd7`** made the three approved edits: the notice wording in SKILL.md (now 9,705 B), and fixture 13's premise.
 - **Reports.** 15 blind Opus generators wrote reports, at most 4 at a time, with fixture 01 run three times. One independent Opus grader graded them.
 - **Branch.** The owner chose the session branch `claude/peaceful-fermi-e5ciyh` over `eval/cycle-7`, because the session could only push there. Nothing was merged to `main` and no PR was opened.
+- **Cost.** The 15 generators used about 1.83M tokens, roughly 115–130K and 2–4 minutes each at 4 concurrent. The grader used 0.31M and about 6 minutes. That is about 2.1M in total, against a 2.6M estimate, with no rate limit hit at 4 concurrent. (Recorded 2026-11-13 from the cloud branch's last commit `ab5b0d8`, which was never merged.)
 
 **Result.** 11 PASS / 4 PASS w/ notes / 0 FAIL, which clears the gate.
 - **Strict count:** 14/15.
@@ -718,4 +1105,4 @@ foundation invents that foundation.
 | Mechanics-topic reference files (`syndication-mechanics`, `hard-money-framework`, …) | folded into the output-based files (2026-05-29). |
 | Scripting the eval grader's ID check | declined so the grader weighs IDs in context (2026-09-27). |
 
-*Last updated: 2026-11-02 (examples updated; notice as its own paragraph; fixture 03 rerun in iteration-9).*
+*Last updated: 2026-11-29 (final review re-run CONCERNS, 0 critical; resume from /codereview, commit and push).*

@@ -47,10 +47,11 @@ passive-deal-screener/
 │   └── benchmark_comparator.py          net IRR vs public comparator + illiquidity hurdle
 ├── examples/                       [PR] three validated input/output pairs + README index
 ├── evals/
-│   ├── evals.json                  [PR] 13 fixtures
+│   ├── evals.json                  [PR] 15 fixtures
 │   ├── iteration-1..2/                  scorecards only (transcripts in git history)
-│   ├── iteration-3..9/                  run transcripts + scorecard
-│   ├── scan_reports.py                  checks cited IDs and notice placement before grading; never ships
+│   ├── iteration-3..19/                 run transcripts + scorecard (one per batch from 15)
+│   ├── scan_reports.py                  checks cited IDs, notice placement and verdict labels before grading; never ships
+│   ├── checks.json                      accepted verdict labels per fixture and JSON-only ids, read by the scanner; never ships
 │   ├── TESTING-PLAN.md                  eval design
 │   └── sources.md                       fixture provenance
 ├── tools/
@@ -106,6 +107,24 @@ examples must keep it.
 
 *Project and architectural decisions are logged in `ROADMAP.md`. This log tracks
 changes to this CLAUDE.md only.*
+
+### 2026-11-29 — Iteration range
+
+Widened the transcript line to iteration 19.
+
+### 2026-11-23 — Scorecard naming and JSON-only ids
+
+Noted that iterations from 15 on keep one scorecard per batch, and that `checks.json`
+also lists the ids whose report must be JSON. Widened the transcript line to iteration 18.
+
+### 2026-11-14 — Scanner verdict check
+
+Added `evals/checks.json` to the file tree, widened the scanner's description to verdict
+labels, and the transcript line to iteration 16.
+
+### 2026-11-13 — Fixture count and iteration range
+
+Updated the file tree for fixture 15 and the iteration-10 through iteration-13 folders.
 
 ### 2026-11-01 — Updated after the upstream merge
 

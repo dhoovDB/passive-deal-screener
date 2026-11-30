@@ -25,7 +25,7 @@ passive-deal-screener/
 ├── references/       # 01–05, loaded on demand by deal type
 ├── scripts/          # 2 stdlib-only CLIs (no pip install)
 ├── examples/         # 3 worked input/output pairs
-├── evals/            # 13 fixtures + 9 iteration folders (7 full cycles, then reruns of fixtures 01 and 03)
+├── evals/            # 15 fixtures + 19 iteration folders (10 full cycles, plus targeted reruns)
 ├── tools/            # benchmark-data refresh (maintenance only; not part of the skill)
 └── ROADMAP.md        # build plan, decision log, ship gate
 ```
@@ -187,16 +187,25 @@ already knew how to fail it.
   34 red flags with `{ASSET_CLASS}-{NN}` IDs, 25 LP questions each citing the flags
   they answer, and public-market comparators. The skill loads a named slice per
   deal type, not the whole set.
-- **13 eval fixtures across 7 full cycles**: 11 PASS / 4 PASS-with-notes / 0 FAIL
-  on cycle 7, the latest (15 reports, because fixture 01 ran three times), with 4/4
-  on the discrimination tests that check the screener distinguishes sound deals
-  from bad ones instead of flagging everything. Every cycle since the second ran
-  under generator ≠ grader ≠ author separation. Cycle 4's single FAIL drove the
+- **15 eval fixtures across 10 full cycles**: 4 PASS / 13 PASS-with-notes / 0 FAIL
+  on iteration 18, the latest full cycle (17 reports, because fixtures 01 and 15, the two
+  most likely to flip, ran twice; 17 of 17 under a strict count). Every cycle since the
+  second ran under generator ≠ grader ≠ author separation. Cycle 4's single FAIL drove the
   fix that cycle 5 validated, and cycle 6's single FAIL (fixture 09, the
-  not-investment-advice check) drove the fix that cycle 7 validated. Iteration 8
-  reran fixture 01 three times after a one-line `GEN-09` fix: 3 PASS-with-notes,
-  0 FAIL, all on the expected verdict. Iteration 9 reran fixture 03 once after
-  tightening the notice's placement: PASS-with-notes.
+  not-investment-advice check) drove the fix that cycle 7 validated. Iterations 8
+  and 9 reran single fixtures after smaller fixes. Cycle 10 followed an adversarial
+  review of the next upstream PR: it added fixture 14 (JSON output must carry the
+  notice) and checks that an unstated loan maturity is asked about, not assumed, and
+  scored 4/4 on the discrimination tests that check the screener tells sound deals
+  from bad ones. Iterations 11-13 reran fixture 01 and new fixture 15 (a stated
+  refinance plan) after three SKILL.md clarifications. Iteration 14's one FAIL led to a
+  stricter test process: a FAIL must repeat before the skill changes, a scanner checks
+  verdict labels mechanically, and every change gets a full run. Iteration 15 finished
+  the run iteration 14 began; iterations 16 and 18 are full runs, each after an
+  adversarial review's fixes. Iteration 17 stopped after one batch when fixture 05 cited
+  hard-money flags on a private-credit fund; SKILL.md now allows those flags on
+  private-credit funds, and iteration 19 reran the two private-credit fixtures to
+  confirm it (the owner waived a full run for that private-credit-only change).
 - **No invented numbers.** Where a fee range or market norm isn't well established,
   it is flagged as *variable* rather than fabricated. Benchmark figures trace to
   dated snapshots in `references/data/`.
