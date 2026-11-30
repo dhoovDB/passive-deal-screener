@@ -40,7 +40,7 @@ artifact sharing the same framework. It is not contributed and not maintained he
 - **Previous text** (`b6e6b318e15f`): iterations 13-15 ran every fixture, 0 FAIL after the reproduce rule. That result leaned on test changes made after seeing results: 04's label and `HML-05` failed in 3 of 3 runs and were cleared by aligning the fixture, and the reproduce rule was written after iteration 14's FAIL and then applied to it.
 - **Process:** `evals/TESTING-PLAN.md` §7 requires a FAIL to repeat before SKILL.md changes, and a full run after every change; the scanner checks verdict labels against `evals/checks.json`, section 10's label against the top one, and JSON-only output for 14. `scan_reports.py --self-test` covers the label reader.
 - **Scope freeze (owner, 2026-11-29):** this PR takes only fixes for contradictions or failures. Every other note stays in the watch items for the next version. The last review re-run blocks the commit only on a critical finding; anything smaller goes to the owner as ship-or-not.
-- **Next:** follow "Resume here: follow-up PR" below, from step 3. Nothing since `4f24dca` is committed.
+- **Next:** follow "Resume here: follow-up PR" below, from step 4. Committed and pushed as `5023bc3` and `0bb485f` (2026-11-29).
 - **Open decisions:** LICENSE (README says MIT; there is no LICENSE file).
 - **Blockers:** none.
 
@@ -73,20 +73,22 @@ artifact sharing the same framework. It is not contributed and not maintained he
 
 ### Resume here: follow-up PR (2026-11-29)
 
-State: nothing since `4f24dca` is committed. The working tree holds the cycle 10 work, the second
-review's fixes, fixture 15, the test-process changes, the third and fourth reviews' fixes and
-`evals/iteration-10/` through `iteration-18/`. The fourth review's report and its re-run's report
-are kept unedited in the session scratchpad (`review4/report-run1.md`, `review4/report-run2-rerun.md`)
-with snapshots of the trees they reviewed; both go into the PR description. The PR worktree `C:\Projects\claude-skills-pr` (branch
+State: everything since `4f24dca` is committed and pushed: `5023bc3` (test process and scanner)
+and `0bb485f` (the skill change, `evals/iteration-10/` through `iteration-19/`, docs). The last three
+review reports are kept unedited in the session scratchpad (`review4/report-run1.md`,
+`review4/report-run2-rerun.md`, `review5/report-run3-final.md`); they go into the PR description,
+and `0bb485f`'s message carries every review's verdict and findings. The PR worktree `C:\Projects\claude-skills-pr` (branch
 `fix/passive-deal-screener-notice-gen09`) still holds the *older* staged diff from before the
 first BLOCK, cut from `upstream/dev` at `c00432d0`.
 
 1. **Done 2026-11-29: targeted rerun** (`evals/iteration-19/`), 05 and 13 twice each, 0 FAIL.
 2. **Done 2026-11-29: final review re-run** — CONCERNS, 0 critical; its record-keeping fixes are in.
    The owner decides whether to ship.
-3. **`/codereview`, then commit and push here** (owner approved the commit and push on 2026-11-08,
-   subject to the re-review). Then delete the remote branch `claude/peaceful-fermi-e5ciyh`: its
-   one unmerged commit, the cycle 7 cost notes, is now in the cycle 7 decision-log entry.
+3. **Done 2026-11-29: `/codereview`, commit and push** (owner: "ship it"). `/codereview` found nothing
+   to fix. Still open: delete the remote branch `claude/peaceful-fermi-e5ciyh` (its one unmerged
+   commit, the cycle 7 cost notes, is in the cycle 7 decision-log entry). The permission system
+   blocked Claude from deleting it, so the owner runs
+   `git push origin --delete claude/peaceful-fermi-e5ciyh`.
 4. **Rebuild the PR branch on current `upstream/dev`.** Reset the worktree's staged diff, then
    copy the shipped files from this repo: `SKILL.md`, `evals/evals.json`, `examples/README.md`,
    `examples/*/output.md`. The references are unchanged since `4f24dca`. Check whether upstream touched the skill or bumped `finance-skills`
@@ -1105,4 +1107,4 @@ foundation invents that foundation.
 | Mechanics-topic reference files (`syndication-mechanics`, `hard-money-framework`, …) | folded into the output-based files (2026-05-29). |
 | Scripting the eval grader's ID check | declined so the grader weighs IDs in context (2026-09-27). |
 
-*Last updated: 2026-11-29 (final review re-run CONCERNS, 0 critical; resume from /codereview, commit and push).*
+*Last updated: 2026-11-29 (shipped as 5023bc3 and 0bb485f; resume from the upstream PR branch rebuild).*
