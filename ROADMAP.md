@@ -32,7 +32,7 @@ artifact sharing the same framework. It is not contributed and not maintained he
 
 ## Current status (2026-11-29)
 
-- **Phase:** v1.0 shipped upstream (v2.13.0). A follow-up PR is being prepared: notice wording, the `GEN-09`/`EQUITY-07` lines, a JSON `notice` field, verdict-test clarifications, `HML-` flags allowed on private-credit funds, the `evals.json` changes and a refreshed equity example.
+- **Phase:** v1.0 shipped upstream (v2.13.0). Follow-up PR open: [alirezarezvani/claude-skills#1188](https://github.com/alirezarezvani/claude-skills/pull/1188) (written verdict test, notice in JSON, maturity probes, `HML-` flags on private credit, fixtures 14-15, refreshed equity example).
 - **Gate:** cleared on the current text (SKILL.md sha256 `40c2e33bfd62`, LF, 9,996 B; `03` and `04` at their committed text) by iteration 18 plus an owner-waived targeted rerun. The current text differs from iteration 18's in the private-credit routing row and in `03`/`04`, restored to their committed text (iteration 18 ran on `a6b16a7c6c3a`/`99761c7726ef`; now `3d498f43465a`/`3e44d8ed7a6b`). Both changes touch only private-credit funds, so iteration 19 reran the two fixtures that are private credit (05, 13) twice each: 0 PASS / 4 w-notes / 0 FAIL, strict 4/4, scanner clean. TESTING-PLAN §8 asks for a full run; the owner waived it for this edit (2026-11-29).
 - **Iteration 18** (SKILL.md `b158205eb1e6`, references with the hard-money-only wording since removed): all 15 fixtures, 01 and 15 twice, 4 PASS / 13 w-notes / 0 FAIL, strict 17/17. Neither 01 report is publishable unedited, so the cycle 10 equity example stays.
 - **Iteration 17** (SKILL.md `b158205eb1e6`, committed references): batch 1 only, 1 FAIL (05 cited `HML-` flags on a private-credit fund). That behaviour is now intended: SKILL.md routes private credit to `HML-` flags too (2026-11-29).
@@ -40,7 +40,7 @@ artifact sharing the same framework. It is not contributed and not maintained he
 - **Previous text** (`b6e6b318e15f`): iterations 13-15 ran every fixture, 0 FAIL after the reproduce rule. That result leaned on test changes made after seeing results: 04's label and `HML-05` failed in 3 of 3 runs and were cleared by aligning the fixture, and the reproduce rule was written after iteration 14's FAIL and then applied to it.
 - **Process:** `evals/TESTING-PLAN.md` §7 requires a FAIL to repeat before SKILL.md changes, and a full run after every change; the scanner checks verdict labels against `evals/checks.json`, section 10's label against the top one, and JSON-only output for 14. `scan_reports.py --self-test` covers the label reader.
 - **Scope freeze (owner, 2026-11-29):** this PR takes only fixes for contradictions or failures. Every other note stays in the watch items for the next version. The last review re-run blocks the commit only on a critical finding; anything smaller goes to the owner as ship-or-not.
-- **Next:** follow "Resume here: follow-up PR" below, from step 4. Committed and pushed as `5023bc3` and `0bb485f` (2026-11-29).
+- **Next:** watch #1188's CI and answer the maintainer's review. Then the next-version list in the watch items.
 - **Open decisions:** LICENSE (README says MIT; there is no LICENSE file).
 - **Blockers:** none.
 
@@ -89,17 +89,21 @@ first BLOCK, cut from `upstream/dev` at `c00432d0`.
    commit, the cycle 7 cost notes, is in the cycle 7 decision-log entry). The permission system
    blocked Claude from deleting it, so the owner runs
    `git push origin --delete claude/peaceful-fermi-e5ciyh`.
-4. **Rebuild the PR branch on current `upstream/dev`.** Reset the worktree's staged diff, then
-   copy the shipped files from this repo: `SKILL.md`, `evals/evals.json`, `examples/README.md`,
-   `examples/*/output.md`. The references are unchanged since `4f24dca`. Check whether upstream touched the skill or bumped `finance-skills`
-   since `c00432d0`; G11 needs the PR's version strictly above the base's.
-5. **Run every blocking step of `ci-quality-gate.yml`.** Use a throwaway venv with PyYAML and
-   `PYTHONUTF8=1`; pass compileall its file list with `-i`. Expected local-only failures: G1
-   `check_paths` (vendor symlinks with `core.symlinks=false`) and G8 `smoke_scripts` (one sample
-   file imports `requests`). Neither involves this skill.
-6. **Draft the PR text for owner review**: what changed, the cycle 6-19 evidence, the trigger A/B
-   result, and the version bump as its own revertible commit (G11 requires it; CONTRIBUTING says
-   not to touch `marketplace.json`). Push and open only on approval.
+4. **Done 2026-11-29: PR branch rebuilt.** `fix/passive-deal-screener-verdict-test` in
+   `C:\Projects\claude-skills-pr`, cut fresh from upstream `dev` at `968cac58` (the old branch's
+   staged diff was the pre-review version, never pushed, and was discarded). Upstream had not
+   touched the skill since `c00432d0`. Commits: `1dab9e52` (the six shipped files) and `af63a619`
+   (`finance-skills` 2.14.16 to 2.14.17, plus the `.agents` mirror line from
+   `sync_agents_marketplace.py`), kept separate so the maintainer can revert it.
+5. **Done 2026-11-29: local CI.** Passed: compileall, `check_plugin_json`, G11, `check_skill_names`,
+   G4, G7, `check_command_refs`, `check_skill_router`, G9, G12, G3 and its tests, G15, the `utcnow`
+   grep, and the three skill-level validators. Not run cleanly for local reasons: G1 and G13
+   (symlinks on Windows), G8 and G10 (no PyYAML; the frontmatter is unchanged), G14 (no mkdocs).
+6. **Done 2026-11-29: PR opened** as #1188 to `dev` (owner approved the text). The last three
+   review reports are posted unedited as a comment, with local paths shortened to
+   `<local scratchpad>` to keep the username out; the first three are summarized in `0bb485f`'s
+   message.
+7. **Owner, still open:** delete the remote branch `claude/peaceful-fermi-e5ciyh` (step 3).
 
 **Watch items for a later cycle:**
 - `GEN-07` fires in every fixture 01/15 report with leverage undisclosed, grounded in the `05`
@@ -1107,4 +1111,4 @@ foundation invents that foundation.
 | Mechanics-topic reference files (`syndication-mechanics`, `hard-money-framework`, …) | folded into the output-based files (2026-05-29). |
 | Scripting the eval grader's ID check | declined so the grader weighs IDs in context (2026-09-27). |
 
-*Last updated: 2026-11-29 (shipped as 5023bc3 and 0bb485f; resume from the upstream PR branch rebuild).*
+*Last updated: 2026-11-29 (follow-up PR #1188 opened; watch CI and review).*
